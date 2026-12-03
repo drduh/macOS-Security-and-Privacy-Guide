@@ -607,10 +607,10 @@ brew info dnscrypt-proxy | grep dnscrypt-proxy.toml | head -1
 
 This command should display a path such as `/opt/homebrew/etc/dnscrypt-proxy.toml`.
 
-By default, dnscrypt-proxy listens on `127.0.0.1:53` and sends queries to one or more configured DNS providers. Modify the configuration and change `listen_addresses` to use a port other than 53, such as 5355:
+By default, dnscrypt-proxy listens on `127.0.0.1:53` and sends queries to one or more configured DNS providers. Modify the configuration and change `listen_addresses` to use a port other than 53, such as 5300:
 
 ```toml
-listen_addresses = ['127.0.0.1:5355', '[::1]:5355']
+listen_addresses = ['127.0.0.1:5300', '[::1]:5300']
 ```
 
 Start DNSCrypt:
@@ -622,12 +622,12 @@ sudo brew services restart dnscrypt-proxy
 Confirm DNSCrypt is running:
 
 ```console
-$ sudo lsof +c 15 -Pni UDP:5355
+$ sudo lsof +c 15 -Pni UDP:5300
 COMMAND          PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
-dnscrypt-proxy 15244 nobody    7u  IPv4 0x1337f85ff9f8beef      0t0  UDP 127.0.0.1:5355
-dnscrypt-proxy 15244 nobody   10u  IPv6 0x1337f85ff9f8beef      0t0  UDP [::1]:5355
-dnscrypt-proxy 15244 nobody   12u  IPv4 0x1337f85ff9f8beef      0t0  UDP 127.0.0.1:5355
-dnscrypt-proxy 15244 nobody   14u  IPv6 0x1337f85ff9f8beef      0t0  UDP [::1]:5355
+dnscrypt-proxy 15244 nobody    7u  IPv4 0x1337f85ff9f8beef      0t0  UDP 127.0.0.1:5300
+dnscrypt-proxy 15244 nobody   10u  IPv6 0x1337f85ff9f8beef      0t0  UDP [::1]:5300
+dnscrypt-proxy 15244 nobody   12u  IPv4 0x1337f85ff9f8beef      0t0  UDP 127.0.0.1:5300
+dnscrypt-proxy 15244 nobody   14u  IPv6 0x1337f85ff9f8beef      0t0  UDP [::1]:5300
 ```
 
 Additionally, these pf rules block conventional DNS traffic to port 53 outside the loopback interface, to reduce the risk of [DNS leaks](https://dnsleaktest.com/):
@@ -693,7 +693,7 @@ macOS includes a set of trusted root certificate authorities (CAs) operated by c
 Inspect **System Roots** to understand the Apple-provided trusted root store using [Keychain Access](https://support.apple.com/guide/keychain-access/welcome/mac) or the [`security`](https://ss64.com/mac/security.html) command-line tool and `/System/Library/Keychains/SystemRootCertificates.keychain` file. Keychain Access can also be launched with the command:
 
 ```bash
-open "/System/Library/CoreServices/Applications/Keychain Access.app"
+open -a "Keychain Access"
 ```
 
 Also review any certificates that may have been added by a user, administrator, VPN client, security product, or mobile device management application in the **login**, **Local Items**, and **System** keychains.
@@ -1341,7 +1341,7 @@ tar zxvf ~/Downloads/decrypted-backup.tar.gz
 Encrypted volumes can be created using [Disk Utility](https://support.apple.com/guide/disk-utility/toc) or `hdiutil`:
 
 ```bash
-hdiutil create ~/Downloads/encrypted.dmg -encryption -size 50M -volname "secretStuff"
+hdiutil create -size 50m -encryption AES-256 -volname "secretStuff" ~/Downloads/encrypted.dmg
 hdiutil mount ~/Downloads/encrypted.dmg
 cp -v ~/Documents/passwords.txt /Volumes/secretStuff
 hdiutil eject /Volumes/secretStuff
@@ -1395,7 +1395,7 @@ sudo lsof -Pni TCP:22
 
 # Physical access
 
-Do not leave the computer unattended in unsafe locations. A skilled attacker with unsupervised physical access could install a [hardware keylogger](https://trmm.net/Thunderstrike_31c3) to record keystrokes, including passwords. Using a Mac with a built-in keyboard or a bluetooth keyboard makes this more difficult as many off-the-shelf versions of this attack are designed to be plugged in between a USB keyboard and the computer.
+Do not leave the computer unattended in unsafe locations. A skilled attacker with unsupervised physical access could install a [firmware implant](https://trmm.net/Thunderstrike_31c3) to record keystrokes, including passwords. Using a Mac with a built-in keyboard or a bluetooth keyboard makes this more difficult as many off-the-shelf versions of this attack are designed to be plugged in between a USB keyboard and the computer.
 
 To reduce the consequences of theft while a Mac is in use, consider using [buskill/buskill-app](https://github.com/buskill/buskill-app) or [Lennolium/swiftGuard](https://github.com/Lennolium/swiftGuard).
 
