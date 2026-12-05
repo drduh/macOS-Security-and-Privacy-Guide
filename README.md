@@ -25,6 +25,7 @@ This guide is provided "as is" - without warranties of any kind. You are solely 
 - [Firmware](#firmware)
 - [FileVault](#filevault)
 - [Lockdown Mode](#lockdown-mode)
+- [Privacy permissions (TCC)](#privacy-permissions-tcc)
 - [Firewall](#firewall)
   - [Application layer firewall](#application-layer-firewall)
     - [Stealth mode](#stealth-mode)
@@ -291,6 +292,26 @@ Confirm Lockdown Mode state:
 sysctl -n security.mac.lockdown_mode_state 2>/dev/null |
   awk '{print "Lockdown Mode: " ($1 == 1 ? "ON" : "OFF")}'
 ```
+
+# Privacy permissions (TCC)
+
+macOS Transparency, Consent, and Control (TCC) governs access to protected resources such as files, sensors, input devices, and other applications. Review **System Settings** > **Privacy & Security** periodically, especially after installing, updating, or removing software.
+
+| Permission | Why it matters |
+| --- | --- |
+| Full Disk Access | Can expose mail, messages, browser data, backups, and other app containers, as well as files outside the user's normal document folders. |
+| Files and Folders | Can grant access to Documents, Desktop, Downloads, removable volumes, and network volumes separately. |
+| Accessibility | Can inspect and manipulate the interface and synthesize keyboard, mouse, and other input. |
+| Input Monitoring | Can observe keystrokes and input events from other apps. |
+| Screen Recording | Can capture the display, including passwords, messages, and other sensitive content. |
+| Camera and Microphone | Can capture audio and video, exposing conversations, meetings, and the device's surroundings. |
+| Location Services | Can reveal the device's current and frequently visited locations. |
+| Contacts, Calendars, Reminders, Photos | Can expose personal records and media. |
+| Automation and App Management | Can control other applications, execute actions through them, or manage application installations and updates. |
+
+Grant only the permissions a trusted application needs for a specific feature, and remove entries for applications that are no longer used. Be particularly cautious with terminals, shells, launch agents, script runners, browser extensions, and remote-administration tools: a broad grant to one of these programs may also be usable by scripts or child processes they launch. Prefer a narrower permission or a dedicated helper application when possible.
+
+For a deeper look at the TCC database and permission attribution, see the [macOS TCC research notes](https://github.com/yo-yo-yo-jbo/macos_tcc) recommended in issue #543.
 
 # Firewall
 
