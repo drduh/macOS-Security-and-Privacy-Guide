@@ -1759,3 +1759,7 @@ Software | Category | Description
 - [CIS Benchmarks](https://www.cisecurity.org/benchmark/apple_os/)
 - [Apple Open Source](https://opensource.apple.com/)
 - [iOS, The Future Of macOS, Freedom, Security And Privacy In An Increasingly Hostile Global Environment](https://gist.github.com/iosecure/357e724811fe04167332ef54e736670d)
+
+## Related MCP resources
+
+- [RDAP Domain WHOIS Security MCP](https://mcpstamp.com/free-servers/rdap-domain-whois-security-mcp/) provides zero-key RDAP registration, nameserver, and ASN lookups for domain vetting.
