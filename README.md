@@ -880,6 +880,8 @@ To reduce cross-site tracking, block [third-party cookies](https://en.wikipedia.
 
 [WebRTC](https://en.wikipedia.org/wiki/WebRTC) may expose local network addresses and addresses associated with VPN connections. In Firefox and Chrome/Chromium, this feature can be disabled with [uBlock Origin](https://github.com/gorhill/uBlock/wiki/Prevent-WebRTC-from-leaking-local-IP-address). In Safari, [Lockdown Mode](#lockdown-mode) also [disables WebRTC](https://www.sevarg.net/2022/07/20/ios16-lockdown-mode-browser-analysis).
 
+For a free, read-only check of browser and terminal egress paths, WebRTC exposure, and timezone alignment, see [CleanIP.cc](https://cleanip.cc/).
+
 # Tor
 
 [Tor](https://en.wikipedia.org/wiki/Tor_(network)) is an anonymity network that can provide additional privacy while browsing. Tor Browser is a modified Firefox-based browser configured to use the Tor network.
