@@ -878,7 +878,7 @@ For more information about security-conscious browsing and what data is sent by 
 
 To reduce cross-site tracking, block [third-party cookies](https://en.wikipedia.org/wiki/Third-party_cookies).
 
-[WebRTC](https://en.wikipedia.org/wiki/WebRTC) may expose local network addresses and addresses associated with VPN connections. In Firefox and Chrome/Chromium, this feature can be disabled with [uBlock Origin](https://github.com/gorhill/uBlock/wiki/Prevent-WebRTC-from-leaking-local-IP-address). In Safari, [Lockdown Mode](#lockdown-mode) also [disables WebRTC](https://www.sevarg.net/2022/07/20/ios16-lockdown-mode-browser-analysis).
+[WebRTC](https://en.wikipedia.org/wiki/WebRTC) may expose local network addresses and addresses associated with VPN connections. In Firefox and Chrome/Chromium, this feature can be disabled with [uBlock Origin](https://github.com/gorhill/uBlock/wiki/Prevent-WebRTC-from-leaking-local-IP-address). In Safari, [Lockdown Mode](#lockdown-mode) also [disables WebRTC](https://www.sevarg.net/2022/07/20/ios16-lockdown-mode-browser-analysis). To confirm that the browser no longer exposes local or real public addresses while a VPN is connected, compare the WebRTC candidates with the public IP using a leak test such as [VPN Leak Guard](https://github.com/ricco020/vpn-leak-guard) (Chrome).
 
 # Tor
 
